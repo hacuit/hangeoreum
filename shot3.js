@@ -1,0 +1,6 @@
+const { chromium } = require('playwright-core');const http=require('http'),fs=require('fs'),path=require('path');const root=path.join(__dirname,'app');
+const srv=http.createServer((q,r)=>{const f=path.join(root,q.url==='/'?'/index.html':decodeURIComponent(q.url));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end()}else{r.writeHead(200,{'content-type':f.endsWith('.html')?'text/html; charset=utf-8':'text/javascript; charset=utf-8'});r.end(d)}})}).listen(8767);
+(async()=>{const b=await chromium.launch({channel:'chrome'}),p=await b.newPage({viewport:{width:360,height:760}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8767/');await p.waitForTimeout(1200);await p.click('nav [data-v=word]');await p.click('[data-k=theme]');await p.screenshot({path:'shots/60-ro-default.png'});
+const w=await p.evaluate(()=>document.documentElement.scrollWidth);await p.click('.w [data-a=card]');await p.waitForTimeout(200);await p.screenshot({path:'shots/61-card.png'});await p.click('.sheet .x [data-a=shut]');await p.click('nav [data-v=home]');await p.screenshot({path:'shots/62-home.png'});await p.click('nav [data-v=talk]');await p.click('[data-k=sit]');await p.evaluate(()=>scrollTo(0,300));await p.screenshot({path:'shots/63-sit.png'});
+console.log('width',w,errs.join('|')||'NO ERRORS');await b.close();srv.close()})();
