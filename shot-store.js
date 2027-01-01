@@ -15,7 +15,7 @@ const srv = http.createServer((q, r) => {
   for (const w of [360, 320]) for (const uiMode of ['ru', 'ur', 'ko']) {
     const ctx = await b.newContext({ viewport: { width: w, height: 760 }, deviceScaleFactor: 1, serviceWorkers: 'block' }), p = await ctx.newPage();
     p.on('pageerror', e => errs.push('PAGEERR ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_/.test(m.text())) errs.push('CONSOLE ' + m.text()); });
-    await p.addInitScript(m => { try { const s = JSON.parse(localStorage.getItem('hangeoreum-set') || '{}'); s.ui = m; s.focus = 'tk'; s.tkd = '2027-04-10'; localStorage.setItem('hangeoreum-set', JSON.stringify(s)); } catch {} }, uiMode);
+    await p.addInitScript(m => { try { const s = JSON.parse(localStorage.getItem('hangeoreum-set') || '{}'); s.v = 4; s.ui = m; s.focus = 'tk'; s.tkd = '2027-04-10'; localStorage.setItem('hangeoreum-set', JSON.stringify(s)); } catch {} }, uiMode);
     await p.goto('http://localhost:8768/'); await p.waitForTimeout(1500);
     const tag = `${w}-${uiMode}`, click = async s => { const e = p.locator(s).first(); if (await e.count()) { await e.click(); await p.waitForTimeout(150); return true; } errs.push(`MISSING ${tag} ${s}`); return false; };
     const noTk = async where => { const t = await p.evaluate(() => document.getElementById('app').innerText); if (/TOPIK|토픽/i.test(t)) errs.push(`TOPIK TEXT ${tag} ${where}: ` + (t.match(/.{0,25}TOPIK.{0,25}/i) || [''])[0].replace(/\n/g, ' ')); };

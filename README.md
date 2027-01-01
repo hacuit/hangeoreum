@@ -29,7 +29,9 @@
   - 개인용(`full`): `dist/LangeasyUrdu-full.apk`. 패키지 `com.langeasy.urdu.full`, 앱 이름 `Langeasy Urdu+`. TOPIK 포함. 배포용과 나란히 설치됨.
   - JDK 17, Android SDK(platform 36), Gradle 8.7 필요. 서명 정보는 저장소에 넣지 않고 `LANGEASY_URDU_KEYSTORE_PROPS`가 가리키는 파일(`storeFile`, `storePassword`, `keyAlias`, `keyPassword`)에서 읽으며, 그 파일이 없으면 디버그 APK만 만듦. 새 버전을 낼 때는 `android/app/build.gradle`의 `versionCode`/`versionName`을 올림.
   - TOPIK 유무는 `topik-l.js`, `topik-r.js`가 실렸는지로 정해짐. 두 파일이 없으면 앱이 TOPIK 관련 화면을 스스로 감춤. 점검은 `node shot-store.js`.
-- **개인정보처리방침**: `app/privacy.html`(영어·한국어). 스토어 등록 전에 날짜·개발자 이름·연락처를 채우고 공개 주소에 올려야 함.
+- **스토어 등록 자료의 재료**: `store/` 폴더. 배포용 화면 1080×1920 스크린샷(`screenshot-ru-*` Roman Urdu, `screenshot-ur-*` 우르두 문자), 아이콘(`icon-512.png`, `app-icon.svg`), 마스코트(`mascot-*.svg`), 배경 그림(`vista.svg`, 색은 앱의 CSS 변수를 쓰므로 단독으로 열면 일부 색이 빠짐). 다시 만들 때는 `node tools/store_assets.js`.
+- **웹 공개판**: `gh-pages` 브랜치(배포용과 같은 내용, TOPIK 없음). `sh tools/pages.sh`로 갱신함.
+- **개인정보처리방침**: `app/privacy.html`(영어·한국어). 웹 공개판과 함께 게시됨.
 - **claude.ai 아티팩트**: `app/`의 파일을 그대로 게시하면 계정별 저장과 Claude AI·음성이 추가로 동작함.
 
 글꼴(Pretendard, Noto Sans Arabic 등)은 인터넷에서 받아 오므로, 오프라인 첫 실행에서는 기기 글꼴로 보임.
