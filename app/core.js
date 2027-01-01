@@ -105,7 +105,7 @@ window.CORE = (() => {
     let a = 0, w = 0; if (h) [...h].forEach((c, i) => { const k = i + 1; w += k; a += c === '1' ? k : 0; }); else { w = r.n; a = r.n - r.x; }
     const p = a / w; return p < .55 ? .5 : p < .8 ? .75 : p === 1 && n >= 5 ? 1.3 : 1;
   }
-  const blank = () => ({ w: {}, d: {}, e: [], l: {}, star: {}, rep: null, fam: {}, top: {}, chk: null, test: {}, ts: [] });
+  const blank = () => ({ w: {}, d: {}, e: [], l: {}, star: {}, rep: null, fam: {}, top: {}, chk: null, test: {}, ts: [], ks: [] });
   function merge(a, b) {
     const o = blank(); a = { ...blank(), ...a }; b = { ...blank(), ...b };
     for (const k of ['w', 'l', 'star', 'fam', 'top', 'test']) for (const id of new Set([...Object.keys(a[k]), ...Object.keys(b[k])])) {
@@ -118,6 +118,7 @@ window.CORE = (() => {
     const uniq = (l, f) => [...new Map(l.map(v => [f(v), v])).values()];
     o.e = uniq([...a.e, ...b.e], v => v.t + v.id).sort((p, q) => p.t - q.t).slice(-100);
     o.ts = uniq([...a.ts, ...b.ts], v => v.t).sort((p, q) => p.t - q.t).slice(-30);
+    o.ks = uniq([...a.ks, ...b.ks], v => v.t).sort((p, q) => p.t - q.t).slice(-30);
     o.chk = (a.chk?.t || 0) >= (b.chk?.t || 0) ? a.chk : b.chk;
     o.rep = (a.rep?.t || 0) >= (b.rep?.t || 0) ? a.rep : b.rep;
     return o;
