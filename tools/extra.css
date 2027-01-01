@@ -26,7 +26,7 @@ header .in{gap:2px}
 .prt{display:flex;align-items:center;height:34px;min-height:34px;padding:2px;border-radius:12px;background:color-mix(in srgb,var(--card) 55%,transparent);margin-right:2px}
 .prt span{display:grid;place-items:center;min-width:36px;height:30px;padding:0 7px;border-radius:10px;font:650 13px/1 'Pretendard Variable',sans-serif;color:var(--ink)}
 .prt span.u{font:600 14px/1 var(--uf),serif}.prt .on{background:var(--card);font-weight:800;outline:1px solid color-mix(in srgb,var(--ink) 6%,transparent)}
-nav div{grid-template-columns:repeat(6,1fr)}nav button{font-size:12px;letter-spacing:-.03em;padding:0 1px}nav svg.i{width:22px;height:22px}
+nav div{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}nav button{font-size:12px;letter-spacing:-.03em;padding:0 1px}nav svg.i{width:22px;height:22px}
 nav .on[data-v=home] svg{fill:var(--link)}nav .nk2{font:800 12px/23px 'Pretendard Variable',sans-serif;letter-spacing:-.02em;height:23px}
 .plate b.kb{font-weight:850;text-align:left;font-size:clamp(30px,9vw,42px);line-height:1.2;margin:3px 0 4px;letter-spacing:-.045em}
 .plate b.kb.long{font-size:clamp(20px,5.8vw,27px);line-height:1.25}.plate i{font-size:15px;line-height:1.35}.plate .pr{display:block;font-size:13px;color:var(--ink);opacity:.8}

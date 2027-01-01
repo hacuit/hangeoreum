@@ -18,6 +18,12 @@ android {
             }
         }
     }
+    // store: Play 스토어 배포용(TOPIK 없음) / full: 개인·지인용(TOPIK 포함, 스토어판과 나란히 설치됨)
+    flavorDimensions 'kind'
+    productFlavors {
+        store { dimension 'kind'; manifestPlaceholders = [label: 'Langeasy Urdu'] }
+        full { dimension 'kind'; applicationIdSuffix '.full'; versionNameSuffix '-full'; manifestPlaceholders = [label: 'Langeasy Urdu+'] }
+    }
     buildTypes {
         debug { }
         release { minifyEnabled false; if (ksFile.exists()) signingConfig signingConfigs.release }

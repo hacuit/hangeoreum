@@ -7,7 +7,7 @@ android/local.properties
 android/.gradle/
 android/build/
 android/app/build/
-android/app/src/main/assets/www/
+android/app/src/*/assets/www/
 dist/
 *.keystore
 *.jks

@@ -24,7 +24,11 @@
 빌드 과정이 없는 정적 웹앱임.
 
 - **웹**: `app/` 폴더를 그대로 정적 호스팅(GitHub Pages 등)에 올리면 됨. `manifest.webmanifest`와 `sw.js`가 있어 홈 화면에 설치할 수 있고, 한 번 연 뒤에는 오프라인에서도 열림. 로컬 확인은 `npx serve app`.
-- **Android (Play 스토어·직접 설치)**: `sh build-apk.sh` → `dist/LangeasyUrdu.aab`(Play 스토어 등록용)와 `dist/LangeasyUrdu.apk`(직접 설치용). 둘 다 릴리스 서명임. 패키지 이름은 `com.langeasy.urdu`, 대상 API 36, 백업 제외. JDK 17, Android SDK(platform 36), Gradle 8.7 필요. 서명 정보는 저장소에 넣지 않고 `LANGEASY_URDU_KEYSTORE_PROPS`가 가리키는 파일(`storeFile`, `storePassword`, `keyAlias`, `keyPassword`)에서 읽으며, 그 파일이 없으면 디버그 APK만 만듦. 새 버전을 낼 때는 `android/app/build.gradle`의 `versionCode`/`versionName`을 올림.
+- **Android**: `sh build-apk.sh`로 두 가지를 만듦. 둘 다 릴리스 서명, 대상 API 36, 백업 제외임.
+  - 배포용(`store`): `dist/LangeasyUrdu-store.aab`(Play 스토어 등록용), `dist/LangeasyUrdu-store.apk`(같은 내용 직접 설치용). 패키지 `com.langeasy.urdu`. TOPIK 문제 파일과 TOPIK 탭·바로가기·설정이 빠짐.
+  - 개인용(`full`): `dist/LangeasyUrdu-full.apk`. 패키지 `com.langeasy.urdu.full`, 앱 이름 `Langeasy Urdu+`. TOPIK 포함. 배포용과 나란히 설치됨.
+  - JDK 17, Android SDK(platform 36), Gradle 8.7 필요. 서명 정보는 저장소에 넣지 않고 `LANGEASY_URDU_KEYSTORE_PROPS`가 가리키는 파일(`storeFile`, `storePassword`, `keyAlias`, `keyPassword`)에서 읽으며, 그 파일이 없으면 디버그 APK만 만듦. 새 버전을 낼 때는 `android/app/build.gradle`의 `versionCode`/`versionName`을 올림.
+  - TOPIK 유무는 `topik-l.js`, `topik-r.js`가 실렸는지로 정해짐. 두 파일이 없으면 앱이 TOPIK 관련 화면을 스스로 감춤. 점검은 `node shot-store.js`.
 - **개인정보처리방침**: `app/privacy.html`(영어·한국어). 스토어 등록 전에 날짜·개발자 이름·연락처를 채우고 공개 주소에 올려야 함.
 - **claude.ai 아티팩트**: `app/`의 파일을 그대로 게시하면 계정별 저장과 Claude AI·음성이 추가로 동작함.
 
