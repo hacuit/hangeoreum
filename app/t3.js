@@ -1,5 +1,5 @@
 global.window=global;
-for(const f of ['hangul','core','numbers','lessons','words-a','words-b','words-c','talk-1','talk-2','gloss'])require('./'+f+'.js');
+for(const f of ['hangul','core','numbers','lessons','words-a','words-b','words-c','words-d','words-e','talk-1','talk-2','talk-3','talk-4','gloss'])require('./'+f+'.js');
 const C=CORE,H=HG;const th=C.parseWords(WORDS),ws=th.flatMap(t=>t.items);GLOSS.index(ws);
 const ids=new Set();for(const w of ws){if(ids.has(w.id))console.log('DUP',w.id);ids.add(w.id);if(!w.mean.ur||!w.mean.ko||w.mean.ur===w.mean.ko||!w.ex||!w.exu)console.log('BAD',w.id);if(!/^[nvadeqp]$/.test(w.pos))console.log('POS',w.id,w.pos);if(/^[va]$/.test(w.pos)&&w.head.endsWith('다')){try{const f=H.forms(w.head,w.pos,w.irr);if(Object.values(f).some(v=>v===null||/undefined|null/.test(v)))console.log('FORM',w.head,JSON.stringify(f))}catch(e){console.log('FORMERR',w.head,e.message)}}}
 console.log('words',ws.length,'themes',th.length);

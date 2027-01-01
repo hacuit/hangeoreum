@@ -1,3 +1,14 @@
 node_modules/
 ref-malmun/
+ref-langeasy/
 shots/
+tools/app.before.js
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/*/assets/www/
+dist/
+*.keystore
+*.jks
+.env
