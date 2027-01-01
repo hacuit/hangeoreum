@@ -17,4 +17,4 @@ export JAVA_HOME ANDROID_HOME
 W="$R/android/app/src/main/assets/www"
 rm -rf "$W" && mkdir -p "$W" && cp "$R"/app/*.js "$R"/app/index.html "$R"/app/*.png "$R"/app/manifest.webmanifest "$W"/ && rm -f "$W/t3.js" "$W/sw.js" || exit 1
 cd "$R/android" && "$GRADLE" --no-daemon -q assembleDebug || exit 1
-mkdir -p "$R/dist" && cp app/build/outputs/apk/debug/app-debug.apk "$R/dist/Hangeoreum.apk" && echo "완료: $R/dist/Hangeoreum.apk"
+mkdir -p "$R/dist" && cp app/build/outputs/apk/debug/app-debug.apk "$R/dist/LangeasyUrdu.apk" && echo "완료: $R/dist/LangeasyUrdu.apk"

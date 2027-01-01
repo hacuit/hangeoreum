@@ -9,7 +9,7 @@ css=css.replace("--jp:'Noto Sans JP','Yu Gothic','Malgun Gothic',sans-serif;",""
 extra=io.open('tools/extra.css',encoding='utf-8').read()
 icon=re.search(r'<link rel="icon" href="[^"]*">',src).group(0).replace('%236082fc','%230d8a72').replace('%23cfddff','%23c9efe3')
 html=f'''<!DOCTYPE html>
-<html lang="ur-Latn" dir="ltr" data-ui="ru"><head><meta charset="utf-8"><title>한걸음: Urdu se Korean</title>
+<html lang="ur-Latn" dir="ltr" data-ui="ru"><head><meta charset="utf-8"><title>Langeasy Urdu: Urdu se Korean</title>
 <meta name="description" content="Urdu bolne walon ke liye Korean seekhne ki app. 우르두어 사용자를 위한 한국어 학습 앱.">
 <meta name="claude:search" content="اردو بولنے والوں کے لیے کورین زبان سیکھنے کی موبائل ایپ۔ Korean for Urdu speakers living in Korea: Hangul with stroke order, pronunciation, themed vocabulary with spaced review, grammar quizzes, numbers, everyday and parenting conversations (kindergarten, school, mart, kids cafe), TOPIK I practice with listening and mock tests, typed recall test with a Hangul keypad, wrong-answer notebook. Roman Urdu, Urdu script or Korean interface. 우르두어 사용자를 위한 한국어 학습 앱, 한글, 단어장, 문법, 회화, 육아, TOPIK 1급 2급 모의고사.">
 {icon}<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

@@ -1,4 +1,4 @@
-# 한걸음 (Hangeoreum)
+# Langeasy Urdu (한걸음)
 
 우르두어 사용자를 위한 한국어 학습 앱. 한국에 살면서 아이를 키우는 부모와 연구원·유학생을 주 대상으로 함.
 화면 구성과 그림은 [Langeasy](https://github.com/hacuit/langeasy)의 테마를 바탕으로 함.
