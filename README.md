@@ -24,7 +24,8 @@
 빌드 과정이 없는 정적 웹앱임.
 
 - **웹**: `app/` 폴더를 그대로 정적 호스팅(GitHub Pages 등)에 올리면 됨. `manifest.webmanifest`와 `sw.js`가 있어 홈 화면에 설치할 수 있고, 한 번 연 뒤에는 오프라인에서도 열림. 로컬 확인은 `npx serve app`.
-- **Android APK**: `sh build-apk.sh` → `dist/Hangeoreum.apk`. JDK 17, Android SDK(platform 34), Gradle 8.7 필요. 지금은 디버그 서명이라 직접 설치용이며, 스토어 배포에는 릴리스 서명이 따로 필요함. 새 버전을 낼 때는 `android/app/build.gradle`의 `versionCode`/`versionName`을 올림.
+- **Android (Play 스토어·직접 설치)**: `sh build-apk.sh` → `dist/LangeasyUrdu.aab`(Play 스토어 등록용)와 `dist/LangeasyUrdu.apk`(직접 설치용). 둘 다 릴리스 서명임. 패키지 이름은 `com.langeasy.urdu`, 대상 API 36, 백업 제외. JDK 17, Android SDK(platform 36), Gradle 8.7 필요. 서명 정보는 저장소에 넣지 않고 `LANGEASY_URDU_KEYSTORE_PROPS`가 가리키는 파일(`storeFile`, `storePassword`, `keyAlias`, `keyPassword`)에서 읽으며, 그 파일이 없으면 디버그 APK만 만듦. 새 버전을 낼 때는 `android/app/build.gradle`의 `versionCode`/`versionName`을 올림.
+- **개인정보처리방침**: `app/privacy.html`(영어·한국어). 스토어 등록 전에 날짜·개발자 이름·연락처를 채우고 공개 주소에 올려야 함.
 - **claude.ai 아티팩트**: `app/`의 파일을 그대로 게시하면 계정별 저장과 Claude AI·음성이 추가로 동작함.
 
 글꼴(Pretendard, Noto Sans Arabic 등)은 인터넷에서 받아 오므로, 오프라인 첫 실행에서는 기기 글꼴로 보임.
